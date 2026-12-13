@@ -1,5 +1,5 @@
 #if canImport(AVFoundation)
-import AVFoundation
+@preconcurrency import AVFoundation
 import Foundation
 import Go3Models
 import Go3Networking
@@ -46,7 +46,7 @@ public final class FairPlayKeyManager: NSObject, AVContentKeySessionDelegate, @u
                     contentIdentifier: contentIDData,
                     options: [AVContentKeyRequestProtocolVersionsKey: [1]]
                 )
-                let ckcData = try await fetchCKC(spcData: spcData, keyIdentifier: keyRequest.identifier)
+                let ckcData = try await fetchCKC(spcData: spcData)
                 let response = AVContentKeyResponse(fairPlayStreamingKeyResponseData: ckcData)
                 keyRequest.processContentKeyResponse(response)
             } catch {
@@ -77,7 +77,7 @@ public final class FairPlayKeyManager: NSObject, AVContentKeySessionDelegate, @u
         return response.data
     }
 
-    private func fetchCKC(spcData: Data, keyIdentifier: Any?) async throws -> Data {
+    private func fetchCKC(spcData: Data) async throws -> Data {
         guard let licenseURL = URL(string: drmConfig.licenseUrl) else {
             throw ErrorCode.playerLoadLicenseFailed
         }

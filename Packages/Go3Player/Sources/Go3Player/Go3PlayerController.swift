@@ -1,5 +1,5 @@
 #if canImport(AVFoundation)
-import AVFoundation
+@preconcurrency import AVFoundation
 import Foundation
 import Go3Core
 import Go3Models
@@ -182,11 +182,11 @@ public final class Go3PlayerController {
                 let sec = cmTime.seconds
                 guard sec.isFinite else { return }
                 self.state.currentTime = sec
-                if let dur = avPlayer.currentItem?.duration.seconds, dur.isFinite {
+                if let dur = self.player?.currentItem?.duration.seconds, dur.isFinite {
                     self.state.duration = dur
                 }
-                self.state.isPaused = avPlayer.timeControlStatus == .paused
-                self.state.isBuffering = avPlayer.timeControlStatus == .waitingToPlayAtSpecifiedRate
+                self.state.isPaused = self.player?.timeControlStatus == .paused
+                self.state.isBuffering = self.player?.timeControlStatus == .waitingToPlayAtSpecifiedRate
 
                 if !self.state.isLive && (sec - self.lastBookmarkSyncAt >= 15.0) {
                     self.lastBookmarkSyncAt = sec

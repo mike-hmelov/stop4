@@ -2,7 +2,7 @@ import Foundation
 import Go3Core
 import Go3Models
 #if canImport(TVServices)
-import TVServices
+@preconcurrency import TVServices
 
 /// Apple TV Top Shelf extension surfacing Continue Watching items from shared App Group `UserDefaults`.
 public final class ContentProvider: TVTopShelfContentProvider {

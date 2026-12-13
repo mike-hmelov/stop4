@@ -1,5 +1,5 @@
 #if canImport(AVKit) && canImport(SwiftUI) && canImport(UIKit)
-import AVKit
+@preconcurrency import AVKit
 import Go3Core
 import Go3Models
 import SwiftUI

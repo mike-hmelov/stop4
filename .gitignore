@@ -14,6 +14,7 @@ dist/
 *.cer
 *.mobileprovision
 *.provisionprofile
+logs*.zip
 
 # macOS / IDE metadata
 .DS_Store
