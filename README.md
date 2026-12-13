@@ -30,11 +30,13 @@ for pkg in Go3Telemetry Go3Auth; do
 done
 ```
 
-## GitHub Actions CI (Automated `.ipa` Packaging)
+## GitHub Actions CI (Automated Device `.ipa` & Simulator `.app` Packaging)
 
-A GitHub Actions workflow is included at [`.github/workflows/build-tvos-ipa.yml`](.github/workflows/build-tvos-ipa.yml) running on `macos-15`.
+A GitHub Actions workflow is included at [`.github/workflows/build-tvos-ipa.yml`](.github/workflows/build-tvos-ipa.yml) running on `macos-15`. Every run publishes the **`Go3TV-tvOS-Bundles`** artifact containing **both**:
+- Physical Apple TV device package (`Go3TV-unsigned.ipa` or signed `Go3TV.ipa`)
+- Apple TV Simulator app bundle (`Go3TV-tvOS-Simulator.app.zip` — unzip on macOS and drag `Go3TV.app` onto the Apple TV Simulator or install via `xcrun simctl install booted Go3TV.app`)
 
-- **Unsigned mode (zero configuration)**: Push directly to GitHub to run tvOS unit tests, `xcodegen generate`, `xcodebuild archive`, and download `Go3TV-unsigned.ipa` from the workflow **Go3TV-tvOS-IPA** artifact (ready to re-sign or sideload with Xcode / Sideloadly / Apple Configurator).
+- **Unsigned mode (zero configuration)**: Push directly to GitHub to run tvOS unit tests, `xcodegen generate`, archive the device `.ipa`, and build the Simulator `.app.zip`.
 - **Signed mode (`.ipa` for device or App Store Connect)**: Configure these 5 repository secrets in GitHub Settings (`Settings -> Secrets and variables -> Actions`):
   - `APPLE_CERTIFICATE_BASE64` — base64-encoded Apple Distribution/Development `.p12`
   - `APPLE_CERTIFICATE_PASSWORD` — `.p12` export password
@@ -44,8 +46,7 @@ A GitHub Actions workflow is included at [`.github/workflows/build-tvos-ipa.yml`
 
 ```bash
 cd tvos
-git remote add origin <your-github-repo-url>
-git push -u origin main
+git push -u origin master
 ```
 
 ## Building & Testing on macOS (Xcode 16+)
