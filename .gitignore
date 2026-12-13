@@ -1,0 +1,22 @@
+# SwiftPM & Xcode build artifacts
+.build/
+.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+dist/
+*.ipa
+*.xcarchive
+
+# Signing & provisioning secrets (never commit)
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# macOS / IDE metadata
+.DS_Store
+.idea/
+*.xcuserstate
+xcuserdata/

@@ -1,0 +1,95 @@
+name: Go3TV
+options:
+  bundleIdPrefix: lv.tv3
+  deploymentTarget:
+    tvOS: "18.0"
+  xcodeVersion: "16.0"
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: "2.6.5"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  Go3Core:
+    path: Packages/Go3Core
+  Go3Models:
+    path: Packages/Go3Models
+  Go3Networking:
+    path: Packages/Go3Networking
+  Go3Telemetry:
+    path: Packages/Go3Telemetry
+  Go3EPG:
+    path: Packages/Go3EPG
+  Go3Player:
+    path: Packages/Go3Player
+  Go3Auth:
+    path: Packages/Go3Auth
+  Go3Features:
+    path: Packages/Go3Features
+
+targets:
+  Go3TV:
+    type: application
+    platform: tvOS
+    sources:
+      - path: App
+    info:
+      path: App/Info.plist
+    entitlements:
+      path: App/Go3TV.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.lv.tv3.go3.tvos
+        com.apple.developer.associated-domains:
+          - applinks:go3.lv
+    dependencies:
+      - package: Go3Core
+      - package: Go3Models
+      - package: Go3Networking
+      - package: Go3Telemetry
+      - package: Go3EPG
+      - package: Go3Player
+      - package: Go3Auth
+      - package: Go3Features
+      - target: Go3TopShelf
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.tv3.go3.tvos
+        TARGETED_DEVICE_FAMILY: "3"
+
+  Go3TopShelf:
+    type: app-extension
+    platform: tvOS
+    sources:
+      - path: TopShelf
+    info:
+      path: TopShelf/Info.plist
+    entitlements:
+      path: TopShelf/Go3TopShelf.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.lv.tv3.go3.tvos
+    dependencies:
+      - package: Go3Core
+      - package: Go3Models
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.tv3.go3.tvos.topshelf
+        TARGETED_DEVICE_FAMILY: "3"
+
+schemes:
+  Go3TV:
+    build:
+      targets:
+        Go3TV: all
+        Go3TopShelf: all
+    run:
+      config: Debug
+    archive:
+      config: Release
